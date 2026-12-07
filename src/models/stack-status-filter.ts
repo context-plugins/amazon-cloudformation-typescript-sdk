@@ -1,0 +1,32 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+export const StackStatusFilter = {
+  CreateInProgress: "CREATE_IN_PROGRESS",
+  CreateFailed: "CREATE_FAILED",
+  CreateComplete: "CREATE_COMPLETE",
+  RollbackInProgress: "ROLLBACK_IN_PROGRESS",
+  RollbackFailed: "ROLLBACK_FAILED",
+  RollbackComplete: "ROLLBACK_COMPLETE",
+  DeleteInProgress: "DELETE_IN_PROGRESS",
+  DeleteFailed: "DELETE_FAILED",
+  DeleteComplete: "DELETE_COMPLETE",
+  UpdateInProgress: "UPDATE_IN_PROGRESS",
+  UpdateCompleteCleanupInProgress: "UPDATE_COMPLETE_CLEANUP_IN_PROGRESS",
+  UpdateComplete: "UPDATE_COMPLETE",
+  UpdateFailed: "UPDATE_FAILED",
+  UpdateRollbackInProgress: "UPDATE_ROLLBACK_IN_PROGRESS",
+  UpdateRollbackFailed: "UPDATE_ROLLBACK_FAILED",
+  UpdateRollbackCompleteCleanupInProgress: "UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS",
+  UpdateRollbackComplete: "UPDATE_ROLLBACK_COMPLETE",
+  ReviewInProgress: "REVIEW_IN_PROGRESS",
+  ImportInProgress: "IMPORT_IN_PROGRESS",
+  ImportComplete: "IMPORT_COMPLETE",
+  ImportRollbackInProgress: "IMPORT_ROLLBACK_IN_PROGRESS",
+  ImportRollbackFailed: "IMPORT_ROLLBACK_FAILED",
+  ImportRollbackComplete: "IMPORT_ROLLBACK_COMPLETE",
+} as const;
+export type StackStatusFilter = (typeof StackStatusFilter)[keyof typeof StackStatusFilter] | (string & {});
+
+export const stackStatusFilterSchema: EnumSchema<StackStatusFilter> =
+  s.enumOf<StackStatusFilter>(StackStatusFilter);
